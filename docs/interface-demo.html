@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Token 管理器界面示意</title>
+  <style>
+    * { box-sizing: border-box; }
+    tbdiv { display: none !important; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 960px;
+      overflow: hidden;
+      color: #18212f;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+      background:
+        radial-gradient(circle at 82% 10%, rgba(16, 185, 129, .22), transparent 28%),
+        radial-gradient(circle at 20% 88%, rgba(124, 58, 237, .16), transparent 32%),
+        linear-gradient(145deg, #f7fafc, #eef6f3);
+    }
+    .topbar {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      padding: 0 34px;
+      border-bottom: 1px solid rgba(15, 23, 42, .08);
+      background: rgba(255, 255, 255, .72);
+      backdrop-filter: blur(16px);
+    }
+    .brand { font-size: 18px; font-weight: 750; letter-spacing: -.2px; }
+    .safe {
+      margin-left: auto;
+      padding: 8px 13px;
+      color: #047857;
+      border: 1px solid rgba(5, 150, 105, .2);
+      border-radius: 999px;
+      background: rgba(209, 250, 229, .72);
+      font-size: 13px;
+      font-weight: 650;
+    }
+    .content { width: calc(100% - 430px); padding: 74px 52px 40px 70px; }
+    .eyebrow { color: #059669; font-size: 14px; font-weight: 800; letter-spacing: 1.5px; }
+    h1 { margin: 14px 0 18px; font-size: 46px; line-height: 1.12; letter-spacing: -1.8px; }
+    .lead { max-width: 670px; margin: 0 0 38px; color: #526071; font-size: 18px; line-height: 1.75; }
+    .steps { display: grid; gap: 18px; max-width: 690px; }
+    .step {
+      display: grid;
+      grid-template-columns: 46px 1fr;
+      gap: 15px;
+      align-items: start;
+      padding: 20px 22px;
+      border: 1px solid rgba(15, 23, 42, .08);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .72);
+      box-shadow: 0 12px 34px rgba(15, 23, 42, .055);
+    }
+    .num {
+      width: 38px; height: 38px;
+      display: grid; place-items: center;
+      color: white;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #047857);
+      box-shadow: 0 7px 16px rgba(16, 185, 129, .24);
+      font-size: 18px; font-weight: 800;
+    }
+    .step:nth-child(3) .num { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+    .step strong { display: block; margin: 1px 0 5px; font-size: 17px; }
+    .step span { color: #657184; font-size: 14px; line-height: 1.55; }
+    .warning {
+      margin-top: 30px;
+      max-width: 690px;
+      padding: 16px 19px;
+      border-left: 4px solid #f59e0b;
+      border-radius: 12px;
+      color: #8a4b08;
+      background: rgba(254, 243, 199, .82);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    #otm-container { top: 84px !important; right: 34px !important; }
+    #otm-input-token, #otm-input-session, #otm-input-cpa { color: #415064 !important; }
+    .fake-badge {
+      position: fixed; right: 67px; bottom: 28px; z-index: 10001;
+      padding: 8px 12px; border-radius: 999px;
+      color: #7c2d12; background: #ffedd5; border: 1px solid #fed7aa;
+      font-size: 12px; font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">OpenAI Token &amp; Session 增强型管理</div>
+    <div class="safe">本地处理 · 不上传凭据</div>
+  </header>
+  <main class="content">
+    <div class="eyebrow">真实界面 · 虚构数据演示</div>
+    <h1>三步完成会话信息管理</h1>
+    <p class="lead">安装脚本并登录自己的 ChatGPT 账号后，右侧会出现实际的 Token 管理面板。演示图中的 Token、邮箱和账号 ID 均为无效示例。</p>
+    <section class="steps">
+      <div class="step"><div class="num">1</div><div><strong>获取当前会话</strong><span>点击绿色按钮读取当前登录账号的 Token 与 Session。</span></div></div>
+      <div class="step"><div class="num">2</div><div><strong>按需复制</strong><span>只复制你确实需要的字段，用完后及时覆盖系统剪贴板。</span></div></div>
+      <div class="step"><div class="num">3</div><div><strong>谨慎生成 CPA</strong><span>紫色按钮会生成高敏感凭据文件，仅供可信的本地工具使用。</span></div></div>
+    </section>
+    <div class="warning"><strong>安全提醒：</strong>真实 Access Token、Session JSON 和 CPA JSON 的作用类似密码。请勿截图、分享、上传网盘或提交到 GitHub。</div>
+  </main>
+  <div class="fake-badge">⚠ 图中全部为虚构数据</div>
+  <script src="../openai-token-session-manager.user.js"></script>
+  <script>
+    const token = document.querySelector('#otm-input-token');
+    const session = document.querySelector('#otm-input-session');
+    const cpa = document.querySelector('#otm-input-cpa');
+    const cpaSection = document.querySelector('#otm-cpa-section');
+    token.value = 'eyJhbGciOi...DEMO_TOKEN_REDACTED...not-valid';
+    session.value = JSON.stringify({
+      user: { id: 'acct_demo_000000', email: 'demo@example.invalid' },
+      accessToken: 'DEMO_TOKEN_REDACTED',
+      expires: '2099-01-01T00:00:00Z'
+    }, null, 2);
+    cpa.value = JSON.stringify({
+      access_token: 'DEMO_TOKEN_REDACTED',
+      account_id: 'acct_demo_000000',
+      email: 'demo@example.invalid',
+      type: 'codex'
+    }, null, 2);
+    cpaSection.style.display = '';
+  </script>
+</body>
+</html>

@@ -1,6 +1,11 @@
 # OpenAI Token & Session 增强型管理
 
+![OpenAI Token & Session 管理器封面](./docs/images/cover.jpg)
+
 一个运行在 ChatGPT 网页中的 Tampermonkey（油猴）用户脚本。它会在页面右上角添加毛玻璃风格的 Token 管理面板，帮助你在**自己的电脑和自己的 ChatGPT 账号**中查看、复制当前会话信息，并按需生成 CPA JSON 文件。
+
+- [从 Greasy Fork 安装](https://greasyfork.org/scripts/592154)
+- [从 GitHub 安装](https://raw.githubusercontent.com/feng-liu-1994/openai-token-session-manager/main/openai-token-session-manager.user.js)
 
 > [!CAUTION]
 > Access Token、Session JSON 和 CPA JSON 都属于高敏感登录凭据，作用类似密码。任何拿到这些内容的人，都可能在有效期内使用你的账号。请勿截图、分享、发送给陌生人，勿粘贴到聊天群、网盘、论坛、Issue，也绝对不要提交到 GitHub。
@@ -28,10 +33,8 @@
 
 ### 方法一：从 Greasy Fork 安装
 
-Greasy Fork 发布地址会在首次发布完成后补充到这里。
-
 1. 在浏览器中安装 Tampermonkey（篡改猴/油猴）扩展。
-2. 打开本脚本的 Greasy Fork 页面。
+2. 打开本脚本的 [Greasy Fork 页面](https://greasyfork.org/scripts/592154)。
 3. 点击绿色的“安装此脚本”。
 4. 浏览器会跳到 Tampermonkey 安装确认页，再点击“安装”。
 5. 打开或刷新 [ChatGPT](https://chatgpt.com/)，右上角出现“Token 管理器”即表示安装成功。
@@ -55,6 +58,10 @@ Greasy Fork 发布地址会在首次发布完成后补充到这里。
    - `Session JSON` 区域显示当前会话的完整 JSON；
    - 对应的“复制”按钮可把内容复制到剪贴板。
 5. 如确实需要 CPA 文件，点击“🔑 一键生成 CPA 文件”，确认内容后再点击“💾 下载”。
+
+![真实界面与三步操作示意](./docs/images/interface-demo.jpg)
+
+> 上图由实际脚本界面渲染，但 Token、邮箱和账号 ID 均为无效的虚构示例，不包含任何真实账号数据。
 
 ## 界面按钮说明
 

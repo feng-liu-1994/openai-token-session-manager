@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         OpenAI Token & Session 增强型管理
 // @namespace    https://github.com/feng-liu-1994/openai-token-session-manager
-// @version      6.1.0
+// @version      6.1.1
 // @description  在 ChatGPT 页面本地查看和复制当前账号的 Access Token、Session JSON，并按需生成 CPA JSON 文件；含毛玻璃面板与可拖拽悬浮球。
 // @author       Yongmo & AI
 // @license      MIT
@@ -411,18 +411,35 @@
     btnCopySession.onclick = () => copyToClipboard(inputSession, btnCopySession);
     btnCopyCpa.onclick = () => copyToClipboard(inputCpa, btnCopyCpa);
 
+    // Derived output belongs only to the currently displayed session.
+    const clearCpa = () => {
+        inputCpa.value = '';
+        cpaSection.style.display = 'none';
+    };
+    inputSession.addEventListener('input', clearCpa);
+
     // 获取数据逻辑
     btnFetch.onclick = async () => {
+        if (btnFetch.disabled) return;
+        btnFetch.disabled = true;
+        clearCpa();
+        inputToken.value = '';
+        inputSession.value = '';
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 15000);
         const originalText = btnFetch.textContent;
         btnFetch.innerHTML = '<i>⏳</i> 正在获取...';
         btnFetch.style.opacity = '0.8';
         btnFetch.style.pointerEvents = 'none';
 
         try {
-            const response = await fetch('/api/auth/session');
+            const response = await fetch('/api/auth/session', { signal: controller.signal, cache: 'no-store' });
             if (!response.ok) throw new Error(response.status);
 
             const data = await response.json();
+            if (!data || typeof data !== 'object' || Array.isArray(data)) {
+                throw new Error('Session response must be an object');
+            }
 
             // 剔除无用的安全提示
             if (data.WARNING_BANNER) {
@@ -437,6 +454,8 @@
             inputToken.value = '获取失败，请确保您已登录 ChatGPT。';
             inputSession.value = '获取失败，请确保您已登录 ChatGPT。';
         } finally {
+            clearTimeout(timeout);
+            btnFetch.disabled = false;
             btnFetch.innerHTML = originalText;
             btnFetch.style.opacity = '1';
             btnFetch.style.pointerEvents = 'auto';
@@ -449,7 +468,8 @@
         try {
             let part = token.split('.')[1];
             part += '='.repeat((4 - part.length % 4) % 4);
-            return JSON.parse(atob(part.replace(/-/g, '+').replace(/_/g, '/')));
+            const bytes = Uint8Array.from(atob(part.replace(/-/g, '+').replace(/_/g, '/')), char => char.charCodeAt(0));
+            return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
         } catch { return {}; }
     }
 
